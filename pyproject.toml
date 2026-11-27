@@ -1,0 +1,21 @@
+[project]
+name = "fincen-boi-aml-mcp"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true
+
+[tool.importlinter]
+root_packages = ["src"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "MCP Standalone"
+type = "forbidden"
+source_modules = ["src.mcp_server"]
+forbidden_modules = ["tests"]
